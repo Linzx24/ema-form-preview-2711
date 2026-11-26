@@ -38,6 +38,7 @@
   }
   function renderTrialArticleBody(blocks) {
     const meta = [], body = [];
+    let feedbackSection = false;
     const numbered = /^(?:[(（](\d{1,3})[)）]|(\d{1,3})[.．、](?!\d)|第((?:\d{1,3}|[一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九]))步|步骤\s*((?:\d{1,3}|[一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])))\s*[：:、]?\s*(.+)$/u;
     const breathingCue = /^(?:请找一个舒适的坐姿|吸(?:一口|气)|屏住呼吸|吐(?:一口|气)|呼气|重复这个循环)/u;
     const step = (number, text) => `<p class="reading-step"><span class="step-number">${escapeHtml(String(number))}</span><span>${escapeHtml(text)}</span></p>`;
@@ -46,12 +47,30 @@
       const block = blocks[i];
       if (block.type !== "paragraph") { body.push(renderArticleBodyBlock(block)); continue; }
       const text = block.text.trim();
+      const namedSection = /^(练习步骤|详细步骤|练习讨论|练习变式(?:及提示)?|核心内涵|小贴士|练习反馈示例|应对技巧)[：:]?$/u.exec(text);
+      const heading = /^#{1,3}\s+(.+)$/.exec(text) || namedSection;
+      if (heading) {
+        feedbackSection = heading[1].replace(/[：:]$/, "") === "练习反馈示例";
+        body.push('<h2>' + escapeHtml(heading[1]) + '</h2>');
+        continue;
+      }
       const property = i < 6 && /^(适用于|时间|材料|工具|使用技术)\s*[：:]\s*(.{1,90})$/u.exec(text);
       if (property) {
         meta.push(`<div><dt>${escapeHtml(property[1])}</dt><dd>${escapeHtml(property[2])}</dd></div>`);
         continue;
       }
+      const lead = /^([^\n：:。！？!?]{1,15})\s*[：:]$/u.exec(text);
+      if (lead) {
+        feedbackSection = false;
+        body.push(`<h2>${escapeHtml(lead[1])}</h2>`);
+        continue;
+      }
+      if (feedbackSection) { body.push(prompt(text)); continue; }
       const match = numbered.exec(text);
+      if (match && /[(（]\d{1,3}[)）]/u.test(match[5])) {
+        body.push(`<p>${escapeHtml(text)}</p>`);
+        continue;
+      }
       if (match) {
         let number = match.slice(1,5).find(Boolean);
         if (!/^\d+$/.test(number)) {
@@ -73,10 +92,7 @@
           continue;
         }
       }
-      const heading = /^#{1,3}\s+(.+)$/.exec(text) || /^([^\n：:。！？!?]{1,15})\s*[：:]$/u.exec(text)
-        || /^(练习步骤|详细步骤|练习讨论|核心内涵|小贴士|练习反馈示例|应对技巧)$/u.exec(text);
-      if (heading) body.push(`<h2>${escapeHtml(heading[1])}</h2>`);
-      else if ((text.length <= 120 && /[?？]$/u.test(text)) || /^[“「『].*[”」』]$/u.test(text)) body.push(prompt(text));
+      if ((text.length <= 120 && /[?？]$/u.test(text)) || /^[“「『].*[”」』]$/u.test(text)) body.push(prompt(text));
       else body.push(`<p>${escapeHtml(text)}</p>`);
     }
     return (meta.length ? `<dl class="reading-meta">${meta.join("")}</dl>` : "") + body.join("");
@@ -151,7 +167,7 @@ const articleCoverUrl="./assets/images/content-image-cover-clean.png",articleBlo
             <header class="content-trial-article-header">
               <h1>${escapeHtml(item.title)}</h1>
               ${description ? `<p>${escapeHtml(description)}</p>` : ""}
-              ${item.duration ? `<div class="content-trial-article-meta"><span>${escapeHtml(item.duration)}</span></div>` : ""}
+              ${item.duration ? `<div class="content-trial-article-meta"><span>${escapeHtml(item.estimatedMinutes ? "约 " + item.estimatedMinutes + " 分钟" : item.duration)}</span></div>` : ""}
             </header>
             <article class="content-trial-article-panel">
               <div class="content-article-scroll content-trial-article-body">

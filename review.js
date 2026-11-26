@@ -119,7 +119,7 @@ root.addEventListener('click',e=>{
  if(b.id==='start-questionnaire'){state.surveyNotice='';navigate('form');return}
  if(b.id==='submit-questionnaire'){submit();return}
  if(b.id==='again'){trial=crypto.randomUUID();formScroll=0;state.answers=createQuestionnaireAnswers();state.questionnaireNotes=createQuestionnaireNotes();state.surveyDetail=null;state.surveyNotice='';history.pushState({trial,view:'intro'},'');navigate('form');return}
- if(b.hasAttribute('data-help-resources')){tell('可以怎样求助','如果此刻想找人陪你，可以联系一个你信任的人。可以直接发一句：“你现在方便聊一会儿吗？我想找个人说说话。”这份试填页没有接入项目的求助资源目录，也不会通知任何人。');return}
+ if(b.hasAttribute('data-help-resources')){if(window.HelpResources?.openHelpResourcesDialog)window.HelpResources.openHelpResourcesDialog(b);else tell('你可以获得帮助','如果你现在有伤害自己的冲动，不需要独自面对。');return}
  if(b.dataset.route==='chat'){tell('对话支持','此公开试填页仅供查看问卷和推荐，未连接聊天服务。');return}
  if(b.dataset.route==='home'){history.back();return}
  if(b.id==='back-to-answers'){history.back();return}

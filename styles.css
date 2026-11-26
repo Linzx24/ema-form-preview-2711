@@ -6646,17 +6646,42 @@ html.is-native-webview .home-card-wide[data-tone="mint"] .home-card-copy {
   padding: 16px 18px;
 }
 
-/* 1E: native modal keeps keyboard focus and leaves the existing layout intact. */
-.help-resource-dialog { width:min(560px,calc(100vw - 32px)); max-height:80vh; overflow:auto; border:1px solid #ddd; border-radius:16px; padding:24px; background:#fcfcfb; color:#252525; }
-.help-resource-dialog::backdrop { background:rgb(0 0 0 / 35%); }
-.help-resource-dialog h2 { margin:0 0 16px; font-size:22px; }
-.help-resource-dialog p { line-height:1.6; overflow-wrap:anywhere; }
-.help-resource-dialog section { padding:12px 0; border-top:1px solid #ddd; }
-.help-resource-dialog a {display:inline-flex;align-items:center;text-decoration:underline;}
-.help-resource-dialog a,.help-resource-dialog button,.help-resource-open { min-height:40px; padding:8px 12px; border:1px solid #bcb8b3; border-radius:8px; background:#f4ede8; color:#332820; cursor:pointer; }
-.help-resource-dialog a:focus-visible,.help-resource-dialog button:focus-visible,.help-resource-open:focus-visible { outline:2px solid #875238; outline-offset:3px; }
+/* 求助弹窗：正文独立滚动，保证长文案和小屏不会把关闭操作推出视口。 */
+.help-resource-dialog { box-sizing:border-box; display:flex; flex-direction:column; width:min(560px,calc(100vw - 32px)); max-height:min(90dvh,720px); overflow:hidden; border:1px solid #e1d8d1; border-radius:20px; padding:0; background:#fcfcfb; color:#252525; box-shadow:0 20px 70px rgb(31 22 17 / 24%); }
+.help-resource-dialog::backdrop { background:rgb(18 14 12 / 48%); }
+.help-resource-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 22px 12px; border-bottom:1px solid #eee5df; }
+.help-resource-dialog h2 { margin:0; font-size:22px; line-height:1.35; }
+.help-resource-dialog h3 { margin:0 0 8px; font-size:16px; line-height:1.45; }
+.help-resource-content { min-height:0; overflow:auto; overscroll-behavior:contain; padding:4px 22px 22px; }
+.help-resource-dialog p { line-height:1.65; overflow-wrap:anywhere; }
+.help-resource-message-row { display:flex; align-items:flex-start; gap:10px; margin:10px 0 2px; }
+.help-resource-message { flex:1 1 auto; min-width:0; margin:0; padding:12px 14px; border-left:3px solid #d97757; border-radius:10px; background:#f8eee8; color:#332820; user-select:text; -webkit-user-select:text; line-height:1.65; }
+.help-resource-copy,.help-resource-close { flex:0 0 auto; min-height:40px; padding:8px 12px; border:1px solid #bcb8b3; border-radius:10px; background:#f4ede8; color:#332820; cursor:pointer; }
+.help-resource-close { width:40px; padding:0; border:0; background:transparent; font-size:26px; line-height:1; }
+.help-resource-copy-status { margin:4px 0 16px; color:#6b615b; font-size:12px; }
+.help-resource-copy-status:empty { display:none; }
+.help-resource-school { margin:16px 0; padding:14px 16px; border-radius:14px; background:#f0f3f0; }
+.help-resource-school p { margin:6px 0 0; }
+.help-resource-list { padding-top:4px; }
+.help-resource-list > h3 { margin-top:0; }
+.help-resource-items > section { padding:14px 0; border-top:1px solid #e5ddd7; }
+.help-resource-items > section:first-child { border-top:0; }
+.help-resource-items > section p { margin:4px 0; font-size:14px; }
+.help-resource-dialog a { display:inline-flex; align-items:center; margin:6px 8px 0 0; text-decoration:underline; overflow-wrap:anywhere; }
+.help-resource-dialog a,.help-resource-open { min-height:40px; padding:8px 12px; border:1px solid #bcb8b3; border-radius:8px; background:#f4ede8; color:#332820; cursor:pointer; }
+.help-resource-dialog .help-resource-source { border-color:transparent; background:transparent; color:#6b5143; font-size:12px; }
+.help-resource-emergency { margin:18px 0 12px; padding:12px 14px; border-radius:12px; background:#fff4e9; color:#753d24; }
+.help-resource-disclaimer { margin:0; padding-top:14px; border-top:1px solid #e5ddd7; color:#6b615b; font-size:12px; }
+.help-resource-dialog a:focus-visible,.help-resource-dialog button:focus-visible,.help-resource-message:focus-visible,.help-resource-open:focus-visible { outline:2px solid #875238; outline-offset:3px; }
 .help-resource-dialog button:disabled { opacity:.6; cursor:wait; }
-.help-resource-close { margin-top:16px; }
+@media (max-width: 480px) {
+  .help-resource-dialog { width:calc(100vw - 20px); max-height:calc(100dvh - 20px); border-radius:18px; }
+  .help-resource-header { padding-inline:16px; }
+  .help-resource-content { padding-inline:16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-resource-dialog { scroll-behavior:auto; }
+}
 
 .auth-remember { display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: left; }
 .auth-remember input { width: 20px; height: 20px; flex-shrink: 0; accent-color: #8da59d; }
