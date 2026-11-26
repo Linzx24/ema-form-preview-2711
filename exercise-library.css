@@ -52,6 +52,8 @@
 .exercise-choice-entry > button { flex-shrink: 0; }
 #exercise-choices:not(:empty) { margin-top: 14px; line-height: 1.8; }
 #exercise-choices button { margin: 4px 6px 4px 0; }
+#exercise-choices input[type="search"] { width: 100%; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #cbd8d2; border-radius: 12px; color: #243e33; background: #fcfdfb; font: inherit; }
+.exercise-tag-options { max-height: 32vh; overflow-y: auto; }
 .exercise-preferences-entry { margin-top: 14px; text-align: center; }
 .exercise-preferences-entry button { min-height: 40px; border: 0; background: transparent; color: #e4ede1; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .library-footnote { margin: 8px 0 0; text-align: center; color: #dce8dc; font-size: 12px; }
